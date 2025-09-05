@@ -15,6 +15,18 @@ const nextConfig = {
     // !! WARN !!
     ignoreBuildErrors: true,
   },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: process.env.NEXT_PUBLIC_API_DEST || "http://api:8080/api/:path*",
+      },
+      {
+        source: "/chat-hub",
+        destination: process.env.NEXT_PUBLIC_SIGNALR_DEST || "http://api:8080/chat-hub",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

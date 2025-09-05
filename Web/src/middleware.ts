@@ -1,6 +1,4 @@
-import { NextResponse } from "next/server";
-import { NextRequest } from "next/server";
-import axios from "axios";
+import { NextResponse, NextRequest } from "next/server";
 export const dynamic = "force-dynamic";
 export async function middleware(request: NextRequest) {
   // Get the access key from cookies
@@ -34,7 +32,7 @@ export async function middleware(request: NextRequest) {
 
   // Validate the user's session and role
   // Construct the URL with the roleId as a query parameter
-  const validateUrl = `${process.env.API_URL}/api/Authentication/isRolelogged?roleId=${roleId}`;
+  const validateUrl = `http://${process.env.API_URL}/api/Authentication/isRolelogged?roleId=${roleId}`;
   console.log(validateUrl);
   console.log("Access key: ", accessKey);
   const validate = await fetch(validateUrl, {

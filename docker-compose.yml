@@ -60,7 +60,14 @@ services:
       - ticketresell-network
   
   frontend:
-    image: vkev25811/ticketresell-frontend:latest
+    build:
+      context: ./Web
+      dockerfile: dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5296
+        API_URL: api:8080
+        NEXTAUTH_URL: http://localhost:3000
+        NODE_ENV: production
     environment:
       - MONGODB_URI=mongodb+srv://huynhkhang7452:WylvsJoC2O3AZYa9@cluster0.39ecwja.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
       - NODE_ENV=production
@@ -73,7 +80,7 @@ services:
       - BASE_URL=http://localhost:3000
       - NEXTAUTH_SECRET=qOz3zgPyFFIntECZCB+KC0xLFrZYZ2HOcVLr5Dq146M=
       - NEXTAUTH_URL=http://localhost:3000
-      - NEXT_PUBLIC_API_URL=localhost:5296
+      - NEXT_PUBLIC_API_URL=http://localhost:5296
       - API_URL=api:8080
     ports:
       - "3000:3000"
